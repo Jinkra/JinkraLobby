@@ -1,0 +1,12 @@
+# 改完执行 /jlobby reload，会顺便给自己看一遍
+
+# 大厅在代理里的名字
+lobby: lobby
+# 这个服自己就是大厅
+is-lobby: false
+# 等材质包装好再显示提示；装不上就送回大厅
+wait-for-pack: false
+
+# 进服提示，MiniMessage 格式。指令后面的空格是为了让说明对齐
+welcome:
+  - '<#6B6B75>» <click:run_command:''/lobby''><#7CF29A>/lobby 返回大厅'

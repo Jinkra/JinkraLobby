@@ -1,0 +1,21 @@
+# 改完执行 /jlobby reload，会顺便给自己看一遍
+
+# 大厅在代理里的名字
+lobby: lobby
+# 这个服自己就是大厅
+is-lobby: true
+# 等材质包装好再显示提示；装不上就送回大厅
+wait-for-pack: false
+
+# 进服提示，MiniMessage 格式。指令后面的空格是为了让说明对齐
+welcome:
+  - '<gradient:#F8D068:#F87868:#C880F8:#50C8F0><strikethrough>                                                                               '
+  - ' <gradient:#F8D068:#F87868:#C880F8:#50C8F0><bold>✦ SLATT 跨年大厅<reset>  <#AAAAAA>欢迎来跨年，先逛逛吧'
+  - ''
+  - '  <#6B6B75>» <#FFE08A>主塔下           <bold> </bold><#AAAAAA>右键 NPC，进入小游戏子服'
+  - '<click:run_command:''/jfw''><hover:show_text:''点一下使用''>  <#6B6B75>» <#FFFFFF>/jfw            <bold> </bold><#AAAAAA>烟花配置，调画质、检查画面'
+  - '<click:suggest_command:''/tpa ''><hover:show_text:''点一下填进输入框''>  <#6B6B75>» <#FFFFFF>/tpa 玩家        <#AAAAAA>请求传送到别人身边'
+  - '<click:run_command:''/spawn''><hover:show_text:''点一下使用''>  <#6B6B75>» <#FFFFFF>/spawn          <#AAAAAA>回到出生点'
+  - '  <#6B6B75>» <#FFE08A>直接前往          <#AAAAAA><#7DE2FC><click:run_command:''/server creative''><hover:show_text:''点一下前往''>[创造服]</hover></click>  <#FFB84D><click:run_command:''/server bingo''><hover:show_text:''点一下前往''>[Bingo]</hover></click>  <#D77BE0><click:run_command:''/server iwmc''><hover:show_text:''点一下前往''>[IWMC]</hover></click>'
+  - ''
+  - '<gradient:#F8D068:#F87868:#C880F8:#50C8F0><strikethrough>                                                                               '

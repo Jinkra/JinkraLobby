@@ -1,0 +1,21 @@
+# 改完执行 /jlobby reload，会顺便给自己看一遍
+
+# 大厅在代理里的名字
+lobby: lobby
+# 这个服自己就是大厅
+is-lobby: false
+# 等材质包装好再显示提示；装不上就送回大厅
+wait-for-pack: false
+
+# 进服提示，MiniMessage 格式。指令后面的空格是为了让说明对齐
+welcome:
+  - '<gradient:#FFD166:#FF8C42><strikethrough>                                                                               '
+  - ' <gradient:#FFD166:#FF8C42><bold>✦ Bingo<reset>  <#AAAAAA>和队友收集物品，完成卡片上的任务'
+  - ''
+  - '<click:run_command:''/bingo''><hover:show_text:''点一下使用''>  <#6B6B75>» <#FFFFFF>/bingo              <#AAAAAA>打开菜单，选队伍'
+  - '<click:run_command:''/bingo getcard''><hover:show_text:''点一下使用''>  <#6B6B75>» <#FFFFFF>/bingo getcard   <#AAAAAA>卡片丢了，重新领一张'
+  - '<click:run_command:''/bingo back''><hover:show_text:''点一下使用''>  <#6B6B75>» <#FFFFFF>/bingo back      <bold> </bold><#AAAAAA>回到上次死亡的地方'
+  - '<click:run_command:''/btc''><hover:show_text:''点一下使用''>  <#6B6B75>» <#FFFFFF>/btc              <bold>  </bold><#AAAAAA>开关队伍聊天'
+  - '<click:run_command:''/lobby''><hover:show_text:''点一下使用''>  <#6B6B75>» <#7CF29A>/lobby          <bold>   </bold><#7CF29A>返回大厅'
+  - ''
+  - '<gradient:#FFD166:#FF8C42><strikethrough>                                                                               '

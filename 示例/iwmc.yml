@@ -1,0 +1,20 @@
+# 改完执行 /jlobby reload，会顺便给自己看一遍
+
+# 大厅在代理里的名字
+lobby: lobby
+# 这个服自己就是大厅
+is-lobby: false
+# 等材质包装好再显示提示；装不上就送回大厅
+wait-for-pack: true
+
+# 进服提示，MiniMessage 格式。指令后面的空格是为了让说明对齐
+welcome:
+  - '<gradient:#FF7A7A:#C77DFF><strikethrough>                                                                               '
+  - ' <gradient:#FF7A7A:#C77DFF><bold>✦ I Wanna Minecraft<reset>  <#AAAAAA>处处是陷阱的闯关地图'
+  - ''
+  - '  <#6B6B75>» <#FFE08A>共用进度          <#AAAAAA>全部倒下后，一起复活重来'
+  - '  <#6B6B75>» <#FFE08A>自杀小R       <bold>   </bold><#AAAAAA>卡住了就右键它，重来一次'
+  - '  <#6B6B75>» <#FFE08A>材质包           <bold> </bold><#AAAAAA>必须安装，画面不对就重进'
+  - '<click:run_command:''/lobby''><hover:show_text:''点一下使用''>  <#6B6B75>» <#7CF29A>/lobby       <bold>   </bold><#7CF29A>返回大厅'
+  - ''
+  - '<gradient:#FF7A7A:#C77DFF><strikethrough>                                                                               '

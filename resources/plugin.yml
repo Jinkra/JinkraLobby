@@ -1,0 +1,19 @@
+name: JinkraLobby
+version: 1.0.0
+main: cn.jinkra.lobby.JinkraLobby
+api-version: '1.20'
+author: Jinkra
+description: 每个子服统一的 /lobby 回大厅指令和进服提示
+softdepend: [AuthMe]
+commands:
+  lobby:
+    description: 返回大厅
+    aliases: [hub]
+  jlobby:
+    description: 重新读取配置，并给自己看一遍提示
+    usage: /jlobby reload
+    permission: jinkralobby.admin
+permissions:
+  jinkralobby.admin:
+    description: 可用 /jlobby reload
+    default: op
