@@ -6,6 +6,10 @@ lobby: lobby
 is-lobby: false
 # 等材质包装好再显示提示；装不上就送回大厅
 wait-for-pack: true
+# 必须装的材质包：等皮肤换好再弹窗。不用就留空。别再写进 server.properties，否则窗口一秒就被关掉
+pack-url: 'https://example.com/pack.zip'
+pack-sha1: '0000000000000000000000000000000000000000'
+pack-prompt: 'IWMC 必须安装材质包（15 MB）'
 
 # 进服提示，MiniMessage 格式。指令后面的空格是为了让说明对齐
 welcome:

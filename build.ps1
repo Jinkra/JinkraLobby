@@ -3,7 +3,7 @@ param([string]$Libs = "$PSScriptRoot\libs", [string]$Jdk = $env:JAVA_HOME)
 $ErrorActionPreference = 'Stop'; $name = 'JinkraLobby'
 if (-not $Jdk -or -not (Test-Path "$Jdk\bin\javac.exe")) { throw '找不到 JDK，请用 -Jdk 指定 JDK 25 以上的文件夹' }
 function Find([string[]]$names) { foreach ($n in $names) { $f = Get-ChildItem $Libs -Filter $n | Select-Object -First 1; if (-not $f) { throw "libs 里缺少 $n" }; $f.FullName } }
-$cp = @(Get-ChildItem (Find 'libraries') -Recurse -Filter *.jar | ForEach-Object FullName)
+$cp = @(Get-ChildItem (Find 'libraries') -Recurse -Filter *.jar | ForEach-Object FullName) + (Find 'SkinsRestorer*.jar')
 $tmp = Join-Path $env:TEMP "$name-$PID"; [void](New-Item -ItemType Directory "$tmp\out", "$PSScriptRoot\dist" -Force)
 try {
     # 写进参数文件，免得命令行太长；里面的反斜杠要写成斜杠

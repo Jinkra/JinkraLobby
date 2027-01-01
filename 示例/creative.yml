@@ -10,7 +10,7 @@ wait-for-pack: false
 # 进服提示，MiniMessage 格式。指令后面的空格是为了让说明对齐
 welcome:
   - '<gradient:#7DE2FC:#B9B6E5><strikethrough>                                                                               '
-  - ' <gradient:#7DE2FC:#B9B6E5><bold>✦ 自由创造服<reset>  <#AAAAAA>超平坦世界，想建什么就建什么'
+  - ' <gradient:#7DE2FC:#B9B6E5><bold>✦ 自由创造服<reset>  <#AAAAAA>超平坦世界，团队成员和嘉宾自由建造，游客可以参观'
   - ''
   - '<click:suggest_command:''/goto ''><hover:show_text:''点一下填进输入框''>  <#6B6B75>» <#FFFFFF>/goto 玩家    <bold>  </bold><#AAAAAA>传送到别人身边'
   - '<click:run_command:''/spawn''><hover:show_text:''点一下使用''>  <#6B6B75>» <#FFFFFF>/spawn          <#AAAAAA>回到出生点'

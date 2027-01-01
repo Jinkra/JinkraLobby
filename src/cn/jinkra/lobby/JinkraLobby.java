@@ -3,6 +3,10 @@ package cn.jinkra.lobby;
 import java.io.ByteArrayOutputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.HexFormat;
+import java.util.Map;
+import java.util.UUID;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -16,18 +20,28 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerResourcePackStatusEvent;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
+import net.skinsrestorer.api.SkinsRestorerProvider;
+import net.skinsrestorer.api.event.SkinApplyEvent;
 
 /** 每个子服都装：/lobby 回大厅，进服时在聊天框显示提示。要兼容 1.20.1 到 1.21.11，只用老接口 */
 public final class JinkraLobby extends JavaPlugin implements Listener {
     private boolean authme;
+    /** 还没回应材质包窗口的人，值是下一次弹窗的任务 */
+    private final Map<UUID, BukkitTask> asking = new HashMap<>();
+    /** 材质包没装上、马上要送回大厅的人 */
+    private final Map<UUID, BukkitTask> leaving = new HashMap<>();
 
     @Override public void onEnable() {
         saveDefaultConfig();
         getServer().getMessenger().registerOutgoingPluginChannel(this, "BungeeCord");
         getServer().getPluginManager().registerEvents(this, this);
         if (getServer().getPluginManager().isPluginEnabled("AuthMe")) hookAuthMe();
+        if (!packUrl().isEmpty() && getServer().getPluginManager().isPluginEnabled("SkinsRestorer")) try { Skins.hook(this); }
+        catch (Throwable x) { getLogger().warning("接不上 SkinsRestorer，换皮肤会关掉材质包窗口：" + x); }
     }
 
     /** 大厅要登录后才显示。不想为一个事件引入 AuthMe 依赖，所以用反射 */
@@ -44,15 +58,51 @@ public final class JinkraLobby extends JavaPlugin implements Listener {
 
     private boolean pack() { return getConfig().getBoolean("wait-for-pack"); }
 
-    @EventHandler public void onJoin(PlayerJoinEvent e) { if (!authme && !pack()) welcome(e.getPlayer()); }
+    private String packUrl() { return getConfig().getString("pack-url", ""); }
+
+    @EventHandler public void onJoin(PlayerJoinEvent e) {
+        if (!packUrl().isEmpty()) ask(e.getPlayer(), 40);
+        if (!authme && !pack()) welcome(e.getPlayer());
+    }
+
+    @EventHandler public void onQuit(PlayerQuitEvent e) { answered(e.getPlayer()); stay(e.getPlayer()); }
+
+    /** 材质包不写在 server.properties 里：那样进服瞬间就弹窗，一秒后换皮肤，客户端重新载入世界，窗口就没了。这里等皮肤换好再弹 */
+    private void ask(Player p, long ticks) {
+        answered(p);
+        asking.put(p.getUniqueId(), Bukkit.getScheduler().runTaskLater(this, () -> {
+            if (p.isOnline()) p.setResourcePack(packUrl(), HexFormat.of().parseHex(getConfig().getString("pack-sha1", "")), MiniMessage.miniMessage().deserialize(getConfig().getString("pack-prompt", "")), true);
+        }, ticks));
+    }
+
+    private void answered(Player p) { BukkitTask t = asking.remove(p.getUniqueId()); if (t != null) t.cancel(); }
+
+    private void stay(Player p) { BukkitTask t = leaving.remove(p.getUniqueId()); if (t != null) t.cancel(); }
+
+    /** 单独一个类：没装 SkinsRestorer 的服不会加载它 */
+    private static final class Skins {
+        static void hook(JinkraLobby lobby) {
+            SkinsRestorerProvider.get().getEventBus().subscribe(lobby, SkinApplyEvent.class, e -> {
+                Player p = e.getPlayer(Player.class);
+                Bukkit.getScheduler().runTask(lobby, () -> { if (lobby.asking.containsKey(p.getUniqueId())) lobby.ask(p, 20); }); // 窗口被关掉了，再弹一次
+            });
+        }
+    }
 
     @EventHandler public void onPack(PlayerResourcePackStatusEvent e) {
+        answered(e.getPlayer());
         if (!pack()) return;
+        stay(e.getPlayer());
         switch (e.getStatus().name()) {
             case "SUCCESSFULLY_LOADED" -> welcome(e.getPlayer());
             case "DECLINED", "FAILED_DOWNLOAD", "FAILED_RELOAD", "INVALID_URL" -> {
-                e.getPlayer().sendMessage(Component.text("材质包没有装上，已送你回大厅。再进一次就会重新下载", NamedTextColor.RED));
-                send(e.getPlayer());
+                // 等一秒：弹了两次窗时，客户端会先报前一次作废，再报后一次装好
+                Player p = e.getPlayer();
+                leaving.put(p.getUniqueId(), Bukkit.getScheduler().runTaskLater(this, () -> {
+                    leaving.remove(p.getUniqueId());
+                    p.sendMessage(Component.text("材质包没有装上，已送你回大厅。再进一次就会重新下载", NamedTextColor.RED));
+                    send(p);
+                }, 20));
             }
             default -> { }
         }
